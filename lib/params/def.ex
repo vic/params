@@ -13,15 +13,9 @@ defmodule Params.Def do
         Code.eval_quoted(block, [], __ENV__)
       end
 
-      Code.eval_quoted(
-        quote do
-          def unquote(name)(params, options \\ []) do
-            unquote(module_name).from(params, options)
-          end
-        end,
-        [],
-        module: __MODULE__
-      )
+      def unquote(name)(params, options \\ []) do
+        unquote(module_name).from(params, options)
+      end
     end
   end
 
@@ -34,15 +28,9 @@ defmodule Params.Def do
         Params.Def.defschema(schema)
       end
 
-      Code.eval_quoted(
-        quote do
-          def unquote(name)(params) do
-            unquote(module_name).from(params)
-          end
-        end,
-        [],
-        module: __MODULE__
-      )
+      def unquote(name)(params) do
+        unquote(module_name).from(params)
+      end
     end
   end
 
